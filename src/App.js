@@ -1,5 +1,8 @@
+· JS
 import { useState, useRef } from "react";
 import ReactMarkdown from "react-markdown";
+
+const BACKEND_URL = "https://ai-chat-production-dba9.up.railway.app";
 
 function App() {
     const [selectedImage, setSelectedImage] = useState(null);
@@ -69,13 +72,13 @@ function App() {
                 formData.append("image", imageFile);
                 formData.append("message", text || "What is in this image?");
 
-                const res = await fetch("http://localhost:8080/ai/chat-with-image", {
+                const res = await fetch(`${BACKEND_URL}/ai/chat-with-image`, {
                     method: "POST",
                     body: formData,
                 });
                 data = await res.text();
             } else {
-                const res = await fetch("http://localhost:8080/ai/chat", {
+                const res = await fetch(`${BACKEND_URL}/ai/chat`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(text),
@@ -83,7 +86,7 @@ function App() {
                 data = await res.text();
             }
         } catch (err) {
-            data = "⚠️ Could not reach the server. Make sure the backend is running on localhost:8080.";
+            data = "⚠️ Could not reach the server. Please try again in a moment.";
         }
         setMessages((prev) => [...prev, { role: "ai", text: data, time: getTime() }]);
         setLoading(false);
@@ -366,7 +369,7 @@ function App() {
                             </div>
                             <div style={{ display: "flex", justifyContent: "space-between", padding: "10px 12px", background: "#1c1f29", borderRadius: "8px" }}>
                                 <span style={{ color: "#8b8d96" }}>Backend</span>
-                                <span>localhost:8080</span>
+                                <span>Railway (production)</span>
                             </div>
                             <div style={{ display: "flex", justifyContent: "space-between", padding: "10px 12px", background: "#1c1f29", borderRadius: "8px" }}>
                                 <span style={{ color: "#8b8d96" }}>Provider</span>
